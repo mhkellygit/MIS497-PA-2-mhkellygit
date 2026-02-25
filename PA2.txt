@@ -1,11 +1,12 @@
 # Katelyn's Coffee PA2
 
-def display_menu():
+def display_menu(): #Initial menu display
     print("1. Inventory Check")
     print("2. Transaction Calculator")
     print("3. Exit")
 
 def inventory_check():
+    # Constants
     GALLONS_PER_LATTE = 0.1
 
     gallons_in_fridge = float(input("How many gallons of milk are in the fridge? "))
@@ -29,6 +30,7 @@ def inventory_check():
     print(milk_difference)
 
 def transaction_calculator():
+    # Constants
     BREW_PRICE = 6.00
     DRIP_PRICE = 3.00
     PASTRY_COST = 5.00
@@ -40,7 +42,7 @@ def transaction_calculator():
     drink_quantity = int(input("How many drinks? "))
 
     # Drink cost
-    if drink_selection == "Specialty":
+    if drink_selection.upper() == "SPECIALTY":
         order_cost = BREW_PRICE * drink_quantity
     else:
         order_cost = DRIP_PRICE * drink_quantity
@@ -51,7 +53,7 @@ def transaction_calculator():
     # Prompt user to add pastry
     subtotal = order_cost
     add_pastry = input("Add a Pastry Bundle for $5.00? (Yes/No): ")
-    if add_pastry == "Yes":
+    if add_pastry.upper() == "YES":
         subtotal = subtotal + PASTRY_COST
 
     # Calculate service tax
@@ -63,7 +65,7 @@ def transaction_calculator():
     customer_payment = float(input("Enter amount paid: "))
 
     if customer_payment < final_total:
-        print("Error: Not enough money. Still owe:", final_total - customer_payment)
+        print("Error: Amount needed:", final_total - customer_payment)
     elif customer_payment == final_total:
         print("Exact amount received.")
     else:
@@ -82,6 +84,6 @@ def main():
             print("Exiting program.")
             break #Leaves program
         else:
-            print("Invalid selection. Try again.")
+            print("Error. Try again.")
 
-main()
+main() #Runs the program
