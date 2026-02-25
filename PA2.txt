@@ -1,0 +1,87 @@
+# Katelyn's Coffee PA2
+
+def display_menu():
+    print("1. Inventory Check")
+    print("2. Transaction Calculator")
+    print("3. Exit")
+
+def inventory_check():
+    GALLONS_PER_LATTE = 0.1
+
+    gallons_in_fridge = float(input("How many gallons of milk are in the fridge? "))
+    lattes_expected = int(input("How many lattes do you expect to sell today? "))
+
+    # Find milk needed to meet sales
+    gallons_needed = GALLONS_PER_LATTE * lattes_expected
+
+    # Determine inventory status
+    if gallons_in_fridge > gallons_needed:
+        milk_status = "Surplus"
+    elif gallons_in_fridge == gallons_needed:
+        milk_status = "Exact"
+    else:
+        milk_status = "Shortage"
+
+    # Calculate difference
+    milk_difference = gallons_in_fridge - gallons_needed
+
+    print(milk_status)
+    print(milk_difference)
+
+def transaction_calculator():
+    BREW_PRICE = 6.00
+    DRIP_PRICE = 3.00
+    PASTRY_COST = 5.00
+    BULK_RATE = 0.15
+    TAX_RATE = 0.10
+
+    # Prompt user for drink type and quantity
+    drink_selection = input("Enter drink type (Specialty or Standard): ")
+    drink_quantity = int(input("How many drinks? "))
+
+    # Drink cost
+    if drink_selection == "Specialty":
+        order_cost = BREW_PRICE * drink_quantity
+    else:
+        order_cost = DRIP_PRICE * drink_quantity
+
+    if drink_quantity >= 10:
+        order_cost = order_cost * (1 - BULK_RATE)
+
+    # Prompt user to add pastry
+    subtotal = order_cost
+    add_pastry = input("Add a Pastry Bundle for $5.00? (Yes/No): ")
+    if add_pastry == "Yes":
+        subtotal = subtotal + PASTRY_COST
+
+    # Calculate service tax
+    final_total = subtotal * (1 + TAX_RATE)
+
+    print("Total due:", final_total)
+
+    # Payment
+    customer_payment = float(input("Enter amount paid: "))
+
+    if customer_payment < final_total:
+        print("Error: Not enough money. Still owe:", final_total - customer_payment)
+    elif customer_payment == final_total:
+        print("Exact amount received.")
+    else:
+        print("Change:", customer_payment - final_total)
+
+def main():
+    while True: #Infinite loop to keep program running until forced exit
+        display_menu()
+        choice = input("Enter choice: ")
+
+        if choice == "1":
+            inventory_check()
+        elif choice == "2":
+            transaction_calculator()
+        elif choice == "3":
+            print("Exiting program.")
+            break #Leaves program
+        else:
+            print("Invalid selection. Try again.")
+
+main()
